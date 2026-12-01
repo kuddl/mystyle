@@ -27,7 +27,7 @@ Ordner `axolotl-herdr-layout/` enthält das eigene Herdr-Layout (vormals `estro-
 - `layouts/axolotl-herdr-layout.json`: das Layout
 - `mods/`: `better-changes`, `better-files`, `better-sidebar`, `better-tabs`, `branch-issue`, `branch-pr`, `skillshare`, `workspace-chrome`, `workspace-status`
 
-Nicht enthalten sind `gpui-kit.d.ts`, `jsconfig.json` und `state/` (werden von Herdr neu erzeugt). Der Ordner `branch-issue/bin/` (Binary `herdr-linear`, ca. 13 MB) ist enthalten.
+Nicht enthalten sind `gpui-kit.d.ts`, `jsconfig.json` und `state/` (werden von Herdr neu erzeugt). Das Linear-Binary `branch-issue/bin/herdr-linear` ist bewusst entfernt: `branch-issue` nutzt standardmässig GitHub (`provider: "github"`). Für Linear müsste das Binary wieder nach `mods/branch-issue/bin/` gelegt werden.
 
 Installation (sichert nichts, überschreibt gleichnamige Dateien):
 ```bash
