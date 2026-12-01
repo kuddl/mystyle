@@ -36,3 +36,7 @@ herdr-app do layout.switch '{"name":"axolotl-herdr-layout"}'
 ```
 
 Änderungen am laufenden Layout in `~/.config/herdr-app/layouts/axolotl-herdr-layout.json` zurück ins Repo kopieren, dann committen.
+
+## Hinweis für Agenten
+
+Bei jeder Anpassung an der Herdr-App zuerst `~/.config/herdr-app/AGENTS.md` lesen (und `AGENTS.local.md`, falls vorhanden). Die Datei beschreibt das Dateiformat, die Layouts und die Sicherheitsregeln.
