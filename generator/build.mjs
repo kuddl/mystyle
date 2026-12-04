@@ -289,6 +289,10 @@ Oder aktiviere ein Theme direkt per CLI:
 \`\`\`
 
 Alternativ kannst du das Theme in Herdr per Command Palette (\`Cmd+Shift+P\`) oder in den Einstellungen (**Settings → Theme**) auswählen.
+
+## Layout & Mods
+
+Das eigene Herdr-Layout \`axolotl-herdr-layout\` samt Mods liegt nicht mehr hier, sondern in [\`kuddl/pi-playground\`](https://github.com/kuddl/pi-playground) unter \`herdr/axolotl-herdr-layout/\`. Dieses Repo enthält nur die Farb-Themes.
 `;
 
 fs.writeFileSync(path.join(herdrAppDir, 'README.md'), herdrAppReadme);
