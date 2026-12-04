@@ -309,6 +309,7 @@ for (const flavor of flavors) {
     name: flavor.slug,
     appearance: 'dark',
     vars: {
+      accent: c.semantic.primary,
       bg: c.bg,
       bg_surface: c.bg_surface,
       bg_elevated: c.bg_elevated,
