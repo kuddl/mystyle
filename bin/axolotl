@@ -216,7 +216,22 @@ function applyVSCode(flavor) {
       stdio: 'pipe'
     });
     execSync(`code --install-extension "${vsixFile}" --force`, { stdio: 'pipe' });
-    console.log(`✅ Installed Axolotl Theme Extension directly into VS Code!`);
+    console.log(`✅ Installed Axolotl Theme Extension into VS Code (Default profile)`);
+    // Extensions are per-profile: install into every profile as well
+    const userDir = path.join(os.homedir(), 'Library', 'Application Support', 'Code', 'User');
+    let profileNames = [];
+    try {
+      const storage = JSON.parse(fs.readFileSync(path.join(userDir, 'globalStorage', 'storage.json'), 'utf8'));
+      profileNames = (storage.userDataProfiles || []).map(p => p.name);
+    } catch (e) { /* no profiles */ }
+    for (const name of profileNames) {
+      try {
+        execSync(`code --profile "${name.replace(/"/g, '\\"')}" --install-extension "${vsixFile}" --force`, { stdio: 'pipe' });
+        console.log(`✅ Installed extension into profile "${name}"`);
+      } catch (e) {
+        console.warn(`⚠️ Could not install into profile "${name}": ${e.message.split('\n')[0]}`);
+      }
+    }
   } catch (err) {
     console.warn(`⚠️ VSIX packaging fallback to directory copy: ${err.message}`);
     const extDir = path.join(os.homedir(), '.vscode', 'extensions', 'kuddl.axolotl-theme-0.1.0');
@@ -254,7 +269,10 @@ function applyVSCode(flavor) {
         } else {
           const lastBrace = content.lastIndexOf('}');
           if (lastBrace !== -1) {
-            updated = content.slice(0, lastBrace).trimEnd() + `,\n  "workbench.colorTheme": "${themeLabel}"\n}\n`;
+            const head = content.slice(0, lastBrace).trimEnd();
+            // avoid ",," when the last entry already has a trailing comma (JSONC) or object is empty
+            const sep = /[,{]$/.test(head) ? '' : ',';
+            updated = head + `${sep}\n  "workbench.colorTheme": "${themeLabel}"\n}\n`;
           }
         }
         if (updated) {
